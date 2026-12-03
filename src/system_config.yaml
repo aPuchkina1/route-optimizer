@@ -1,0 +1,8 @@
+ga:
+  population_size: 50
+  generations: 100
+  crossover_rate: 0.8
+  mutation_rate: 0.1
+  elite_size: 2
+
+random_seed: 42

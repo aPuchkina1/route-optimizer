@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Система построения маршрута курьера</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    
+    <link 
+        rel="stylesheet" 
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin="" 
+    />
+    <script 
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+        crossorigin=""
+    ></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header-content">
+            <div>
+                <h1>Система поддержки принятия решений для построения маршрута курьера</h1>
+                <p class="subtitle">
+                    Генетический алгоритм + реальные точки из OpenStreetMap (аптеки Ульяновска)
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <main class="layout">
+        <section class="panel panel-left">
+            <div class="card">
+                <h2>Выбор аптек для маршрута</h2>
+                <div class="form-hint">
+                    Кликните по аптекам на карте, чтобы добавить их в маршрут курьера.
+                </div>
+                
+                <div class="selected-info">
+                    Выбрано точек: <span id="selectedCount">0</span>
+                </div>
+                
+                <div class="selected-list-wrapper">
+                    <h3>Выбранные аптеки</h3>
+                    <ol id="selectedList"></ol>
+                </div>
+                
+                <div class="buttons-row">
+                    <button type="button" id="runGAButton" class="btn primary">
+                        Запустить расчёт маршрута
+                    </button>
+                    <button type="button" id="resetSelection" class="btn ghost">
+                        Сброс
+                    </button>
+                </div>
+                
+                <div id="runStatus" class="status"></div>
+            </div>
+        </section>
+        
+        <section class="panel panel-center">
+            <div class="card card-map">
+                <div class="card-header-row">
+                    <h2>Маршрут курьера по выбранным точкам</h2>
+                    <div class="legend">
+                        <span class="legend-item">
+                            <span class="legend-dot legend-dot-selected"></span>
+                            выбрана в маршрут (оранжевая, с номером)
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot legend-dot-unselected"></span>
+                            не выбрана
+                        </span>
+                    </div>
+                </div>
+                
+                <div id="map"></div>
+                
+                <div class="current-run">
+                    <span id="currentRunText">Текущий запуск: —</span>
+                    <span id="currentBestText">Лучшая длина маршрута: —</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Сходимость генетического алгоритма (лучшая длина маршрута по поколениям)</h2>
+                <canvas id="convergenceChart" height="120"></canvas>
+            </div>
+        </section>
+        
+        <section class="panel panel-right">
+            <div class="card">
+                <div class="card-header-row">
+                    <h2>История запусков</h2>
+                    <button id="refreshRunsButton" class="btn small">Обновить список</button>
+                </div>
+                
+                <div id="runsStatus" class="status"></div>
+                
+                <div class="table-wrapper">
+                    <table id="runsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Dataset</th>
+                                <th>Лучшая длина</th>
+                                <th>Популяция</th>
+                                <th>Поколения</th>
+                                <th>Создано</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <p class="hint">
+                    Клик по строке таблицы загрузит маршрут этого запуска и покажет его на карте, 
+                    а также обновит график сходимости.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
